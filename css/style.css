@@ -1,0 +1,641 @@
+:root {
+    --desk: #1E2124;
+    --paper: #FAF6ED;
+    --paper-edge: #E8DCC2;
+    --surface: #FFFFFF;
+    --ink: #2B2420;
+    --ink-muted: #8B8177;
+    --accent: #5C3350;
+    --gold-foil: #C98A2C;
+    --flag: #C98A2C;
+    --border: #E6DFD1;
+    --binding: #181514;
+    
+    --font-heading: 'Caveat', cursive;
+    --font-body: 'Literata', serif;
+    --font-ui: 'Source Sans 3', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--desk);
+    background-image: 
+        radial-gradient(circle at 50% 30%, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.8) 100%),
+        radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 100vw 100vh, 20px 20px, 40px 40px;
+    background-position: center, 0 0, 10px 10px;
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    padding-top: 80px; /* Space for fixed add bar */
+    transition: background-image 0.5s ease;
+}
+
+body.daylight {
+    background-image: 
+        radial-gradient(circle at 50% -20%, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0.3) 100%),
+        radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+}
+
+/* Screen reader only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Add Bar */
+.add-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--paper);
+    padding: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    z-index: 100;
+}
+
+.add-form {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    flex-direction: column; /* Mobile first */
+}
+
+.input-group {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.25rem;
+    width: 100%;
+}
+
+.text-input-group input[type="text"] {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    padding: 0.5rem;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    color: var(--ink);
+    outline: none;
+    width: 100%;
+}
+
+.text-input-group input[type="text"]::placeholder {
+    color: var(--ink-muted);
+}
+
+#toggle-datetime-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    color: var(--ink-muted);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+#toggle-datetime-btn:hover,
+#toggle-datetime-btn:focus-visible {
+    color: var(--accent);
+    background-color: rgba(92, 51, 80, 0.05);
+}
+
+#toggle-datetime-btn[aria-expanded="true"] {
+    color: var(--accent);
+}
+
+.datetime-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow: hidden;
+    height: 0;
+    opacity: 0;
+    transition: height 0.2s ease, opacity 0.2s ease, margin 0.2s ease;
+    width: 100%;
+}
+
+.datetime-inputs.open {
+    height: 96px; /* Space for two stacked inputs */
+    opacity: 1;
+    margin-bottom: 0.5rem;
+}
+
+.datetime-inputs input {
+    font-family: var(--font-ui);
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--ink);
+    background: var(--surface);
+    min-height: 44px;
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0 1rem;
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    min-height: 44px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    opacity: 0.9;
+}
+
+/* Desk Props */
+.desk-props {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5; /* Behind journal but above desk */
+}
+
+.desk-props .prop {
+    pointer-events: auto;
+    position: absolute;
+    transform-origin: center center;
+}
+
+#pull-chain {
+    top: 0;
+    right: 15%;
+    cursor: grab;
+}
+
+#pull-chain:active {
+    cursor: grabbing;
+    transform: translateY(10px);
+}
+
+#brass-pen {
+    top: 30%;
+    right: 8%;
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.1s ease;
+    filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.6));
+}
+
+#brass-pen.pen-clicked {
+    transform: translateY(2px) scale(0.98);
+    filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.6));
+}
+
+.paperclip {
+    cursor: grab;
+    filter: drop-shadow(3px 3px 4px rgba(0,0,0,0.5));
+}
+
+.paperclip:active {
+    cursor: grabbing;
+}
+
+/* Journal Wrapper */
+.journal-wrapper {
+    max-width: 680px;
+    margin: 2rem auto;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    box-shadow: 20px 20px 60px rgba(0,0,0,0.5), 0 0 10px rgba(0,0,0,0.2);
+    border-radius: 4px 8px 8px 4px;
+    position: relative;
+    background-color: var(--paper);
+}
+
+.binding {
+    width: 40px;
+    background-color: var(--binding);
+    border-right: 2px dashed rgba(255,255,255,0.1);
+    border-radius: 4px 0 0 4px;
+    flex-shrink: 0;
+    box-shadow: inset -5px 0 10px rgba(0,0,0,0.6), 2px 0 5px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+/* Planner Container */
+.planner-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border-radius: 0 8px 8px 0;
+    min-height: 500px;
+}
+
+.planner-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    filter: url(#paper-noise);
+    opacity: 0.6;
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 5;
+}
+
+/* Date Group Panel */
+.date-group {
+    background: transparent;
+    padding: 1.5rem 1rem 2rem; /* slightly less padding on mobile */
+    position: relative;
+    z-index: 1; /* Above noise filter if needed, but noise filter is pointer-events: none */
+}
+
+.date-group-header {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.25rem;
+    
+    /* Gold foil effect */
+    --foil-angle: 45deg;
+    background: linear-gradient(var(--foil-angle), var(--accent) 20%, var(--gold-foil) 45%, var(--accent) 70%);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    /* transition removed to allow smooth JS tracking, handled by JS updating the var directly */
+}
+
+.task-list {
+    list-style: none;
+}
+
+/* Task Row */
+.task-item {
+    display: flex;
+    align-items: flex-start; /* Better alignment for multi-line text */
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    gap: 0.75rem;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.task-item.adding {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.task-item.completed {
+    opacity: 0.6;
+}
+
+/* Custom Checkbox */
+.checkbox-wrapper {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.2rem;
+}
+
+.checkbox-wrapper input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 44px; 
+    height: 44px;
+    cursor: pointer;
+    z-index: 2;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.custom-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--ink-muted);
+    border-radius: 3px;
+    display: inline-block;
+    position: relative;
+    transition: border-color 0.2s ease;
+}
+
+.checkbox-wrapper input[type="checkbox"]:focus-visible + .custom-checkbox {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.checkbox-wrapper input[type="checkbox"]:checked + .custom-checkbox {
+    border-color: var(--accent);
+}
+
+.check-svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+    color: var(--accent);
+}
+
+.check-path {
+    stroke-dasharray: 25;
+    stroke-dashoffset: 25;
+}
+
+.checkbox-wrapper input[type="checkbox"]:checked ~ .check-svg .check-path {
+    animation: drawCheck 0.25s forwards ease-out;
+}
+
+@keyframes drawCheck {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Task Content */
+.task-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-width: 0;
+}
+
+.task-text {
+    font-size: 1.1rem;
+    color: var(--ink);
+    cursor: text;
+    padding: 0.125rem 0;
+    position: relative;
+    display: inline-block;
+    word-break: break-word;
+}
+
+.strikethrough-svg {
+    position: absolute;
+    top: 50%;
+    left: -2px;
+    right: -2px;
+    width: calc(100% + 4px);
+    height: 10px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--ink-muted);
+    opacity: 0;
+}
+
+.task-item.completed .strikethrough-svg {
+    opacity: 1;
+}
+
+.task-item.completed .strike-path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawStrike 0.4s forwards ease-out;
+}
+
+@keyframes drawStrike {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Inline Edit Input */
+.inline-edit-input {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--ink);
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    background: var(--surface);
+    padding: 0.125rem;
+    width: 100%;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(92, 51, 80, 0.2);
+}
+
+/* Meta Data (Time/Flag) */
+.task-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.125rem;
+}
+
+.time-chip {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    background: var(--paper);
+    padding: 0.125rem 0.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.time-chip:hover,
+.time-chip:focus-visible {
+    color: var(--ink);
+    background: var(--border);
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+.flag-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--flag);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Inline Date/Time Edit */
+.inline-meta-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.inline-meta-edit input {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    padding: 0.25rem;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    background: var(--surface);
+    outline: none;
+    min-height: 44px;
+}
+
+/* Delete Button */
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: var(--ink-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: opacity 0.2s, color 0.2s;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.task-item:hover .delete-btn,
+.delete-btn:focus-visible {
+    opacity: 1;
+}
+
+.delete-btn:hover,
+.delete-btn:focus-visible {
+    color: #d32f2f;
+    background-color: rgba(211, 47, 47, 0.05);
+}
+
+/* Empty State / All Done */
+.quiet-line {
+    font-family: var(--font-ui);
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    font-style: italic;
+    padding: 1rem 0 0.5rem;
+    text-align: center;
+}
+
+.empty-planner {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--ink-muted);
+    font-family: var(--font-ui);
+}
+
+.empty-planner p {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .datetime-inputs {
+        /* Keep expand/collapse functionality but remove transition */
+        transition: none;
+    }
+    
+    .checkbox-wrapper input[type="checkbox"]:checked ~ .check-svg .check-path,
+    .task-item.completed .strike-path {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+    }
+    
+    .task-item,
+    .task-item.adding {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    
+    .task-item.completed {
+        opacity: 0.6 !important;
+    }
+}
+
+/* Breakpoints */
+@media (min-width: 640px) {
+    .add-form {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+    
+    .input-group {
+        width: auto;
+    }
+    
+    .datetime-inputs {
+        flex-direction: row;
+        width: auto;
+    }
+    
+    .datetime-inputs.open {
+        height: 44px;
+        margin-bottom: 0;
+    }
+    
+    .btn-primary {
+        width: auto;
+        min-width: 60px;
+    }
+
+    .inline-meta-edit {
+        flex-direction: row;
+    }
+    
+    .inline-meta-edit input {
+        min-height: auto;
+    }
+    
+    .date-group {
+        padding: 1.5rem 2rem 2rem;
+    }
+}
+
+/* Mobile hiding of binding */
+@media (max-width: 639px) {
+    .desk-props {
+        display: none;
+    }
+    
+    .binding {
+        display: none;
+    }
+    
+    .journal-wrapper {
+        border-radius: 8px;
+        margin: 1rem;
+    }
+    
+    .planner-container {
+        border-radius: 8px;
+    }
+}
